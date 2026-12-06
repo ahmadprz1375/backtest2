@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ژورنال">
+<title>ژورنال معاملات</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF1EE;--card:#fff;--ink:#16212B;--mut:#5E6B73;--line:#D3DCD8;--win:#0B8A66;--loss:#C0392B;--acc:#1F4E79;--on:#fff;--chip:#E2EAE6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1418;--card:#15202A;--ink:#E8EFF1;--mut:#93A2A8;--line:#25343E;--win:#3ECF9E;--loss:#FF7A6B;--acc:#7DB2E6;--on:#0D1418;--chip:#1E2C36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1418;--card:#15202A;--ink:#E8EFF1;--mut:#93A2A8;--line:#25343E;--win:#3ECF9E;--loss:#FF7A6B;--acc:#7DB2E6;--on:#0D1418;--chip:#1E2C36;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 Vazirmatn,Tahoma,system-ui,sans-serif;min-height:100vh;padding-bottom:84px}
+main{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:20px;font-weight:800;margin:6px 0 12px}
+h2{font-size:15px;font-weight:600;margin:18px 0 8px;color:var(--mut)}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+input[type=date]{direction:ltr;text-align:right}
+.num{direction:ltr;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:48px;font:600 15px inherit;font-family:inherit;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px}
+.seg button.on[data-v="خرید"],.seg button.on[data-v="بله"]{background:var(--win);color:var(--on);border-color:var(--win)}
+.seg button.on[data-v="فروش"],.seg button.on[data-v="خیر"]{background:var(--loss);color:var(--on);border-color:var(--loss)}
+.btn{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--acc);color:var(--on);font:600 16px inherit;font-family:inherit;margin-top:14px}
+.btn.alt{background:var(--chip);color:var(--ink);margin-top:8px}
+.btn.sm{width:auto;min-height:36px;padding:0 14px;font-size:13px;margin:0}
+details summary{min-height:44px;display:flex;align-items:center;color:var(--acc);font-weight:600;cursor:pointer}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.trade .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.trade .p{font-weight:800;font-size:16px}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--chip);color:var(--mut);margin-inline-start:4px}
+.big{font-weight:800;font-size:22px;direction:ltr;text-align:left}
+.w{color:var(--win)}.l{color:var(--loss)}
+.sub{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k b{display:block;font-size:20px;font-weight:800;direction:ltr;text-align:right}
+.k span{font-size:12px;color:var(--mut)}
+.bar{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.bar:last-child{border:0}
+svg{width:100%;height:auto;display:block}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;min-height:56px;background:none;border:0;color:var(--mut);font:600 13px inherit;font-family:inherit}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+#toast{position:fixed;inset:auto 14px calc(70px + env(safe-area-inset-bottom,0px)) 14px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<main>
+<section class="tab on" id="t-add">
+  <h1 id="ftitle">ثبت معامله</h1>
+  <div class="card">
+    <label>تاریخ</label><input type="date" id="date">
+    <label>جفت‌ارز</label><input id="pair" list="pl" autocapitalize="characters" autocomplete="off" placeholder="EURUSD"><datalist id="pl"></datalist>
+    <label>جهت</label><div class="seg" id="dir"><button type="button" data-v="خرید">خرید</button><button type="button" data-v="فروش">فروش</button></div>
+    <div class="row"><div><label>قیمت ورود</label><input class="num" id="entry" inputmode="decimal"></div><div><label>حد ضرر</label><input class="num" id="sl" inputmode="decimal"></div></div>
+    <div class="row"><div><label>ریسک ($)</label><input class="num" id="risk" inputmode="decimal"></div><div><label>قیمت خروج</label><input class="num" id="exit" inputmode="decimal"></div></div>
+    <div class="hint">ریسک: مبلغی که اگر حد ضرر بخورد از دست می‌دهی. نتیجهٔ R از روی آن حساب می‌شود.</div>
+    <label>سود / زیان ($)  (منفی برای زیان)</label><input class="num" id="pl" inputmode="decimal" placeholder="-50 یا 120">
+    <label>پلن رعایت شد؟</label><div class="seg" id="plan"><button type="button" data-v="بله">بله</button><button type="button" data-v="خیر">خیر</button></div>
+    <details><summary>جزئیات اختیاری</summary>
+      <label>ستاپ</label><input id="setup" placeholder="مثلاً پولبک به روند">
+      <div class="row"><div><label>سشن</label><select id="sess"></select></div><div><label>حال روحی</label><select id="emo"></select></div></div>
+      <label>اشتباه</label><select id="mist"></select>
+      <label>یادداشت</label><textarea id="note" rows="2"></textarea>
+    </details>
+    <button class="btn" id="save">ذخیره معامله</button>
+    <button class="btn alt" id="cancel" hidden>انصراف از ویرایش</button>
+  </div>
+</section>
+
+<section class="tab" id="t-list"><h1>معاملات</h1><div id="list"></div></section>
+
+<section class="tab" id="t-stats"><h1>آمار</h1><div id="stats"></div></section>
+
+<section class="tab" id="t-set">
+  <h1>تنظیمات</h1>
+  <div class="card">
+    <label>بالانس اولیه ($)</label><input class="num" id="bal" inputmode="decimal">
+    <label>حداکثر ریسک هر معامله (% بالانس)</label><input class="num" id="rp" inputmode="decimal">
+    <button class="btn" id="ssave">ذخیره تنظیمات</button>
+  </div>
+  <h2>خروجی و پشتیبان</h2>
+  <div class="card">
+    <button class="btn" id="csv" style="margin-top:0">دانلود فایل CSV</button>
+    <button class="btn alt" id="bk">کپی پشتیبان (متن)</button>
+    <label>بازیابی از پشتیبان: متن را اینجا بچسبان</label>
+    <textarea id="rs" rows="3" class="num"></textarea>
+    <button class="btn alt" id="rsb">بازیابی</button>
+    <button class="btn alt" id="rst" style="color:var(--loss)">پاک‌کردن همهٔ معاملات</button>
+  </div>
+  <div class="hint" id="where"></div>
+</section>
+</main>
+<div id="toast"></div>
+<nav><button class="on" data-t="add">ثبت</button><button data-t="list">معاملات</button><button data-t="stats">آمار</button><button data-t="set">تنظیمات</button></nav>
+
+<script>
+const PAIRS=['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','NZDUSD','USDCAD','EURJPY','GBPJPY','XAUUSD'];
+const SESS=['—','آسیا','لندن','نیویورک','همپوشانی لندن-نیویورک','خارج از سشن'];
+const EMO=['—','آرام و متمرکز','مطمئن','مضطرب','عجول','طمعکار','خسته','عصبانی/انتقام'];
+const MIST=['—','بدون اشتباه','ورود زودهنگام','ورود دیرهنگام','جابه‌جایی حد ضرر','حجم بیش از حد','انتقام‌گیری','نادیده‌گرفتن ستاپ','خروج زودهنگام','طمع','معامله بدون ستاپ'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={trades:[],bal:10000,rp:1},editing=null,ref=null,DL=null,ready=false,timer=null;
+const fmt=(n,d=2)=>n==null||isNaN(n)?'-':(n<0?'-':'')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=v=>{v=String(v).trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-');if(v==='')return null;const x=parseFloat(v);return isNaN(x)?NaN:x};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+try{const l=JSON.parse(localStorage.getItem('fxj')||'null');if(l&&Array.isArray(l.trades))S=Object.assign(S,l)}catch(e){}
+function persist(){try{localStorage.setItem('fxj',JSON.stringify(S))}catch(e){}
+  if(ref&&ready){clearTimeout(timer);timer=setTimeout(()=>{ref.set(JSON.parse(JSON.stringify(S))).catch(()=>toast('ذخیره ابری انجام نشد؛ نسخهٔ محلی نگه داشته شد'))},500)}}
+
+$('where').textContent='داده‌ها فقط در حافظهٔ همین مرورگر ذخیره می‌شوند؛ گاهی از اینجا پشتیبان یا CSV بگیر.';
+
+function fillSel(id,a){$(id).innerHTML=a.map(x=>'<option>'+esc(x)+'</option>').join('')}
+$('pl').innerHTML=PAIRS.map(p=>'<option value="'+p+'">').join('');
+fillSel('sess',SESS);fillSel('emo',EMO);fillSel('mist',MIST);
+function seg(id,get){const el=$(id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.classList.toggle('on',x===b))};
+  return{get:()=>{const b=el.querySelector('.on');return b?b.dataset.v:''},set:v=>[...el.children].forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}
+const DIR=seg('dir'),PLAN=seg('plan');
+
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+function go(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));scrollTo(0,0);if(t==='list')renderList();if(t==='stats')renderStats()}
+
+function resetForm(){editing=null;['pair','entry','sl','risk','exit','pl','setup','note'].forEach(i=>$(i).value='');$('date').value=today();
+  ['sess','emo','mist'].forEach(i=>$(i).selectedIndex=0);DIR.set('');PLAN.set('');$('ftitle').textContent='ثبت معامله';$('save').textContent='ذخیره معامله';$('cancel').hidden=true}
+$('cancel').onclick=resetForm;
+
+$('save').onclick=()=>{
+  const pair=$('pair').value.trim().toUpperCase(),dir=DIR.get(),plan=PLAN.get(),pl=num($('pl').value);
+  if(!$('date').value||!pair||!dir||!plan||pl==null||isNaN(pl))return toast('تاریخ، جفت‌ارز، جهت، سود/زیان و پلن را پر کن');
+  const f=i=>{const v=num($(i).value);return isNaN(v)?null:v};
+  const pick=i=>$(i).selectedIndex>0?$(i).value:'';
+  const tr={id:editing||Date.now(),date:$('date').value,pair,dir,entry:f('entry'),sl:f('sl'),risk:f('risk'),exit:f('exit'),pl,plan,setup:$('setup').value.trim(),sess:pick('sess'),emo:pick('emo'),mist:pick('mist'),note:$('note').value.trim()};
+  const wasEdit=!!editing;
+  if(wasEdit)S.trades=S.trades.map(x=>x.id===editing?tr:x);else S.trades.push(tr);
+  const st=stats(),limit=S.rp/100+0.001;
+  persist();resetForm();
+  if(tr.risk&&tr.risk/Math.max(1,st.bal-tr.pl)>limit)toast('ذخیره شد؛ اما ریسک این معامله از حد مجاز بیشتر بود');
+  else if(!tr.risk)toast('ذخیره شد؛ بدون ریسک، نتیجهٔ R محاسبه نمی‌شود');
+  else toast(wasEdit?'تغییرات ذخیره شد':'معامله ذخیره شد');
+};
+
+function stats(){
+  const t=[...S.trades].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
+  let bal=S.bal,peak=bal,dd=0,eq=[bal],w=0,l=0,gp=0,gl=0,rs=0,rn=0,ws=0,ls=0,mw=0,ml=0,py=0,pyn=0,pn=0,pnn=0;const pairs={};
+  t.forEach(x=>{bal+=x.pl;eq.push(bal);peak=Math.max(peak,bal);dd=Math.min(dd,bal/peak-1);
+    if(x.pl>0){w++;gp+=x.pl;ws++;ls=0;mw=Math.max(mw,ws)}else if(x.pl<0){l++;gl-=x.pl;ls++;ws=0;ml=Math.max(ml,ls)}else{ws=ls=0}
+    if(x.risk>0){rs+=x.pl/x.risk;rn++}
+    if(x.plan==='بله'){py+=x.pl;pyn++}else if(x.plan==='خیر'){pn+=x.pl;pnn++}
+    pairs[x.pair]=(pairs[x.pair]||0)+x.pl});
+  return{t,n:t.length,w,l,bal,net:bal-S.bal,dd,eq,pf:gl?gp/gl:null,wr:t.length?w/t.length:0,expR:rn?rs/rn:null,sumR:rs,aw:w?gp/w:0,al:l?gl/l:0,mw,ml,py,pyn,pn,pnn,pairs}}
+
+function renderList(){
+  const t=[...S.trades].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id);
+  $('list').innerHTML=t.length?t.map(x=>{const R=x.risk>0?x.pl/x.risk:null;
+    return '<div class="card trade"><div class="top"><div><span class="p">'+esc(x.pair)+'</span><span class="chip">'+esc(x.dir)+'</span>'+(x.plan==='خیر'?'<span class="chip l">خارج از پلن</span>':'')+'</div>'
+    +'<div class="big '+(x.pl>0?'w':x.pl<0?'l':'')+'">'+(x.pl>0?'+':'')+fmt(x.pl)+'</div></div>'
+    +'<div class="sub"><span>'+esc(x.date)+(x.entry!=null?' · '+esc(x.entry)+' ← '+esc(x.exit==null?'؟':x.exit):'')+'</span><span style="direction:ltr">'+(R==null?'':(R>0?'+':'')+fmt(R)+'R')+'</span></div>'
+    +((x.setup||x.mist||x.note)?'<div class="sub"><span>'+esc([x.setup,x.mist,x.note].filter(Boolean).join(' · '))+'</span></div>':'')
+    +'<div class="sub"><span></span><span><button class="btn sm alt" data-e="'+x.id+'">ویرایش</button> <button class="btn sm alt" data-d="'+x.id+'">حذف</button></span></div></div>'}).join(''):'<div class="empty">هنوز معامله‌ای ثبت نشده.</div>'}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e){const x=S.trades.find(y=>y.id==b.dataset.e);if(!x)return;editing=x.id;
+    $('date').value=x.date;$('pair').value=x.pair;DIR.set(x.dir);PLAN.set(x.plan);
+    ['entry','sl','risk','exit'].forEach(i=>$(i).value=x[i]==null?'':x[i]);$('pl').value=x.pl;$('setup').value=x.setup||'';$('note').value=x.note||'';
+    [['sess',SESS,x.sess],['emo',EMO,x.emo],['mist',MIST,x.mist]].forEach(([i,a,v])=>$(i).selectedIndex=Math.max(0,a.indexOf(v)));
+    $('ftitle').textContent='ویرایش معامله';$('save').textContent='ذخیره تغییرات';$('cancel').hidden=false;go('add')}
+  if(b.dataset.d){if(b.dataset.arm){S.trades=S.trades.filter(y=>y.id!=b.dataset.d);persist();renderList();toast('حذف شد')}
+    else{b.dataset.arm=1;b.textContent='مطمئنی؟';setTimeout(()=>{b.dataset.arm='';b.textContent='حذف'},2500)}}};
+
+function renderStats(){
+  const s=stats();if(!s.n){$('stats').innerHTML='<div class="empty">برای دیدن آمار، چند معامله ثبت کن.</div>';return}
+  const k=(l,v,c)=>'<div class="k"><span>'+l+'</span><b class="'+(c||'')+'">'+v+'</b></div>';
+  const lo=Math.min(...s.eq),hi=Math.max(...s.eq),sp=hi-lo||1,n=s.eq.length;
+  const pts=s.eq.map((v,i)=>(n>1?i/(n-1)*296+2:150).toFixed(1)+','+(112-(v-lo)/sp*104).toFixed(1)).join(' ');
+  let h='<div class="grid">'+k('سود/زیان خالص',(s.net>0?'+':'')+fmt(s.net)+'$',s.net>0?'w':s.net<0?'l':'')+k('بالانس فعلی',fmt(s.bal)+'$')
+   +k('وین‌ریت',fmt(s.wr*100,1)+'% ('+s.w+'/'+s.n+')')+k('Profit Factor',s.pf==null?'-':fmt(s.pf))
+   +k('Expectancy (R)',s.expR==null?'-':fmt(s.expR),s.expR>0?'w':s.expR<0?'l':'')+k('مجموع R',fmt(s.sumR))
+   +k('میانگین سود / زیان',fmt(s.aw,0)+' / '+fmt(s.al,0))+k('بیشترین افت',fmt(s.dd*100,1)+'%','l')
+   +k('برد / باخت متوالی',s.mw+' / '+s.ml)+k('رعایت پلن',(s.pyn+s.pnn)?fmt(s.pyn/(s.pyn+s.pnn)*100,0)+'%':'-')+'</div>';
+  h+='<h2>منحنی سرمایه</h2><div class="card"><svg viewBox="0 0 300 120" role="img" aria-label="منحنی سرمایه"><polyline fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" points="'+pts+'"/></svg></div>';
+  if(s.pyn||s.pnn)h+='<h2>اثر انضباط</h2><div class="card"><div class="bar"><span>پلن رعایت‌شده ('+s.pyn+' معامله)</span><b class="'+(s.py>=0?'w':'l')+'" style="direction:ltr">'+fmt(s.py)+'$</b></div><div class="bar"><span>پلن نقض‌شده ('+s.pnn+' معامله)</span><b class="'+(s.pn>=0?'w':'l')+'" style="direction:ltr">'+fmt(s.pn)+'$</b></div></div>';
+  h+='<h2>بر اساس جفت‌ارز</h2><div class="card">'+Object.entries(s.pairs).sort((a,b)=>b[1]-a[1]).map(([p,v])=>'<div class="bar"><span>'+esc(p)+'</span><b class="'+(v>=0?'w':'l')+'" style="direction:ltr">'+fmt(v)+'$</b></div>').join('')+'</div>';
+  if(s.n<100)h+='<div class="hint">با '+s.n+' معامله، آمار هنوز قابل‌اتکا نیست؛ از حدود ۱۰۰ معامله به بعد معنادارتر می‌شود.</div>';
+  $('stats').innerHTML=h}
+
+$('ssave').onclick=()=>{const b=num($('bal').value),r=num($('rp').value);if(!(b>0)||!(r>0))return toast('مقدار معتبر وارد کن');S.bal=b;S.rp=r;persist();toast('تنظیمات ذخیره شد')};
+function csvText(){const c=['date','pair','dir','entry','sl','risk','exit','profit','plan','setup','session','emotion','mistake','note'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  return '\ufeff'+c.join(',')+'\n'+S.trades.map(x=>[x.date,x.pair,x.dir,x.entry,x.sl,x.risk,x.exit,x.pl,x.plan,x.setup,x.sess,x.emo,x.mist,x.note].map(q).join(',')).join('\n')}
+$('csv').onclick=()=>{if(!S.trades.length)return toast('معامله‌ای برای خروجی نیست');
+  const u=URL.createObjectURL(new Blob([csvText()],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='trades.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+$('bk').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('پشتیبان کپی شد؛ در Notes یا Messages ذخیره‌اش کن')}catch(e){$('rs').value=t;$('rs').select();toast('متن را دستی کپی کن')}};
+$('rsb').onclick=()=>{try{const d=JSON.parse($('rs').value);if(!Array.isArray(d.trades))throw 0;S=Object.assign({trades:[],bal:10000,rp:1},d);persist();renderAll();$('rs').value='';toast('بازیابی شد')}catch(e){toast('متن پشتیبان معتبر نیست')}};
+$('rst').onclick=e=>{const b=e.target;if(b.dataset.arm){S.trades=[];persist();b.dataset.arm='';b.textContent='پاک‌کردن همهٔ معاملات';toast('همه پاک شد')}
+  else{b.dataset.arm=1;b.textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>{b.dataset.arm='';b.textContent='پاک‌کردن همهٔ معاملات'},3000)}};
+function renderAll(){$('bal').value=S.bal;$('rp').value=S.rp;renderList();renderStats()}
+resetForm();renderAll();
+</script>
+</body>
+</html>
